@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 02</title>
+</head>
+<style>
+    .container-general{
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .container-sticker{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .stickers{
+        width: 200px;
+        height: 200px;
+        background-size: cover;
+    }
+
+    .s1{
+        background-image: url(./assets/img/stickers01.jpg);
+    }
+
+    .s2{
+        background-image: url(./assets/img/stickers02.jpg);
+    }
+
+    .s3{
+        background-image: url(./assets/img/stickers03.jpg);
+    }
+
+</style>
+<body>
+    <div class="container-general">
+    <div class="container-sticker">
+    <div class="stickers s1"></div>
+    <input type="number" id="stickers1">
+    </div>
+
+    <div class="container-sticker">
+    <div class="stickers s2"></div>
+    <input type="number" id="stickers2">
+    </div>
+
+    <div class="container-sticker">
+    <div class="stickers s3"></div>
+    <input type="number" id="stickers3">
+    </div>
+    </div>
+
+    <p id="resultado"></p>
+
+    <button onClick="verificar()"> Verificar </button>
+
+    <script>
+        function verificar() {
+
+            var stickers1 = document.querySelector('#stickers1').value;
+            var stickers2 = document.querySelector('#stickers2').value;
+            var stickers3 = document.querySelector('#stickers3').value;
+
+            var cantidad1 = Number(stickers1);
+            var cantidad2 = Number(stickers2);
+            var cantidad3 = Number(stickers3);
+
+            var total = cantidad1 + cantidad2 + cantidad3;
+            parrafo = document.querySelector('#resultado');
+
+
+            if (total <= 10) {
+                parrafo.innerHTML = 'Llevas ' + total + ' stickers.';
+            }
+
+            else {
+                parrafo.innerHTML = 'Llevas más de 10 stickers';
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>
